@@ -82,6 +82,7 @@
                         </td>
                     </tr>
 
+                    {{-- MODAL EDIT --}}
                     <div class="modal fade" id="modal-edit-{{ $item->id }}" tabindex="-1" role="dialog" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered" role="document">
                             <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
@@ -89,7 +90,8 @@
                                     <h5 class="modal-title font-weight-bold"><i class="fas fa-edit mr-2"></i> Edit Item</h5>
                                     <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
                                 </div>
-                                <form action="{{ route('point.shop', $item->id) }}" method="POST">
+                                {{-- PERBAIKAN: Route ke .update dan tambah @method('PUT') --}}
+                                <form action="{{ route('admin.point-shop.update', $item->id) }}" method="POST">
                                     @csrf
                                     @method('PUT')
                                     <div class="modal-body p-4">
@@ -121,6 +123,7 @@
                         </div>
                     </div>
 
+                    {{-- MODAL DELETE --}}
                     <div class="modal fade" id="modal-delete-{{ $item->id }}" tabindex="-1" role="dialog" aria-hidden="true">
                         <div class="modal-dialog modal-sm modal-dialog-centered" role="document">
                             <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
@@ -129,8 +132,8 @@
                                         <i class="fas fa-trash-alt fa-3x"></i>
                                     </div>
                                     <h5 class="font-weight-bold">Hapus Item?</h5>
-                                    <p class="text-muted small">Barang <b>{{ $item->name }}</b> akan dihapus permanen dari katalog.</p>
-                                    <form action="{{ route('point.shop', $item->id) }}" method="POST">
+                                    <p class="text-muted small">Barang <b>{{ $item->name }}</b> akan dihapus permanen.</p>
+                                    <form action="{{ route('admin.point-shop.destroy', $item->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <div class="d-flex justify-content-center mt-3" style="gap: 10px;">
@@ -155,6 +158,7 @@
     </div>
 </div>
 
+{{-- MODAL CREATE --}}
 <div class="modal fade" id="modal-create" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 15px;">
@@ -162,7 +166,8 @@
                 <h5 class="modal-title font-weight-bold"><i class="fas fa-plus-circle mr-2"></i> Item Baru</h5>
                 <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
             </div>
-            <form action="{{ route('point.shop') }}" method="POST">
+            {{-- PERBAIKAN: Route ke admin.point-shop.store --}}
+            <form action="{{ route('admin.point-shop.store') }}" method="POST">
                 @csrf
                 <div class="modal-body p-4">
                     <div class="form-group">

@@ -115,16 +115,49 @@
                             @forelse($transactions as $trx)
                             <tr>
                                 <td class="pl-4 py-3">
-                                    <div class="d-flex align-items-center">
-                                        <div class="mr-3 bg-blueberry-soft rounded-lg p-2 text-blueberry-vibrant shadow-sm" style="width: 40px; height: 40px; text-align: center;">
-                                            <i class="fas {{ str_contains(strtolower($trx->service->name), 'setrika') ? 'fa-iron' : 'fa-tshirt' }}"></i>
-                                        </div>
-                                        <div>
-                                            <span class="font-weight-bold d-block text-dark">{{ $trx->service->name }}</span>
-                                            <small class="text-muted font-italic">{{ $trx->created_at->format('d M Y, H:i') }}</small>
-                                        </div>
-                                    </div>
-                                </td>
+                @php
+                    // 1. Ambil nama layanan & ubah ke lowercase
+                    $name = strtolower($trx->service->name);
+
+                    // 2. Set default icon
+                    $icon = 'fa-tshirt';
+
+                    // 3. Logika Penentuan Icon
+                    if (str_contains($name, 'kering') && str_contains($name, 'setrika')) {
+                        $icon = 'fa-wind';
+                    } elseif (str_contains($name, 'kering')) {
+                        $icon = 'fa-tshirt';
+                    } elseif (str_contains($name, 'setrika')) {
+                        $icon = 'fa-iron'; // Pakai fa-iron sesuai keinginan awal untuk setrika biasa
+                    }
+
+                    // 4. Override jika Express / Kilat
+                    if (str_contains($name, 'ekspres') || str_contains($name, 'kilat')) {
+                        $icon = 'fa-bolt';
+                    }
+
+                    // 5. Bed Cover / Selimut
+                    if (str_contains($name, 'selimut') || str_contains($name, 'bed')) {
+                        $icon = 'fa-bed';
+                    }
+
+                    // 6. Sepatu
+                    if (str_contains($name, 'sepatu')) {
+                        $icon = 'fa-shoe-prints';
+                    }
+                @endphp
+
+                <div class="d-flex align-items-center">
+                    <div class="mr-3 bg-blueberry-soft rounded-lg p-2 text-blueberry-vibrant shadow-sm d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                        <i class="fas {{ $icon }}"></i>
+                    </div>
+
+                    <div>
+                        <span class="font-weight-bold d-block text-dark">{{ $trx->service->name }}</span>
+                        <small class="text-muted font-italic">{{ $trx->created_at->format('d M Y, H:i') }}</small>
+                    </div>
+                    </div>
+                </td>
                                 <td class="py-3 text-center">
                                     <span class="badge badge-pill py-2 px-3 shadow-xs
                                         {{ $trx->status == 'completed' ? 'badge-success' : 'bg-blueberry-soft text-blueberry-dark border-blueberry-light' }}">

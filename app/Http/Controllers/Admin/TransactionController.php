@@ -21,6 +21,17 @@ class TransactionController extends Controller
     $trx = Transaction::with(['voucher', 'service', 'user'])->findOrFail($id);
     $oldPaymentStatus = $trx->payment_status;
 
+    if (!$trx->user_voucher_id) {
+        $availableVoucher = \App\Models\UserVoucher::where('user_id', $trx->user_id)
+                            ->where('is_used', false)
+                            ->first(); // Ambil 1 voucher hasil tukar poin yang tersedia
+
+        if ($availableVoucher) {
+            $trx->user_voucher_id = $availableVoucher->id;
+            $trx->load('voucher'); // Muat ulang relasi voucher-nya
+        }
+    }
+
     // 2. Hitung Harga Dasar & Diskon
     $berat = $request->weight;
     $hargaPerKg = $trx->service->price_per_kg;

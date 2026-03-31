@@ -20,9 +20,9 @@
 
                 <div class="mb-4 mt-2">
                     <div class="d-inline-block p-4 rounded-circle shadow-sm bg-blueberry-soft text-blueberry-vibrant">
-                        @php
-        $icon = 'fa-tshirt'; // Default untuk cuci lipat biasa
-        $name = strtolower($service->name);
+            @php
+            $icon = 'fa-tshirt'; // Default untuk cuci lipat biasa
+            $name = strtolower($service->name);
 
         // 1. Cuci Kering Setrika (Ada kata 'kering' dan 'setrika')
         if(str_contains($name, 'kering') && str_contains($name, 'setrika')) {

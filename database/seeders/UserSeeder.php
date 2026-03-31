@@ -25,13 +25,13 @@ class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => 'customer',
             'is_member' => true,
-            'points' => 1000, 
+            'points' => 200,
         ]);
 
         // 3. Akun Pelanggan Biasa
         User::create([
             'name' => 'Siti Regular',
-            'email' => 'siti@gmail.com',
+            'email' => 'alicatriazahraa@gmail.com',
             'password' => Hash::make('password'),
             'role' => 'customer',
             'is_member' => false,

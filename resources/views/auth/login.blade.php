@@ -211,11 +211,6 @@
                 MASUK SEKARANG <i class="fas fa-arrow-right ml-2"></i>
             </button>
 
-            <div class="mt-4 text-center">
-                <p class="small text-muted">Belum jadi member?
-                    <a href="{{ route('register') }}" class="text-primary font-weight-bold">Daftar Gratis</a>
-                </p>
-            </div>
         </form>
     </div>
 
