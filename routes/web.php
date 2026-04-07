@@ -7,7 +7,7 @@ use App\Http\Controllers\Admin\TransactionController as AdminTransaction;
 use App\Http\Controllers\Admin\ServiceController as AdminService;
 use App\Http\Controllers\Admin\PointShopController as AdminShop;
 use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\UserController as AdminUser;
+use App\Http\Controllers\Admin\UserController as AdminUser; // Gunakan alias AdminUser
 
 // --- IMPORT CONTROLLER CUSTOMER ---
 use App\Http\Controllers\Customer\BookingController;
@@ -17,7 +17,6 @@ use App\Http\Controllers\Customer\PointShopController as CustomerShop;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Transaction;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +28,9 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Callback Midtrans (Di luar Middleware Auth agar bisa diakses Server Midtrans)
+Route::post('/midtrans-callback', [AdminUser::class, 'handleNotification'])->name('midtrans.callback');
+
 // GROUP UTAMA (LOGIN REQUIRED)
 Route::middleware(['auth'])->group(function () {
 
@@ -38,28 +40,19 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // --- 2. DASHBOARD ---
-    Route::get('/dashboard', function () {
-        $user = Auth::user();
-        if ($user->role === 'admin') {
-            return redirect()->route('admin.transactions');
-        }
-
-        $transactions = Transaction::where('user_id', $user->id)
-                        ->with('service')
-                        ->orderBy('created_at', 'desc')
-                        ->get();
-
-        return view('customer.dashboard', compact('transactions'));
-    })->name('dashboard');
+    // Perbaikan: Tambahkan name 'customer.dashboard' agar sinkron dengan pemanggilan di aplikasi
+    Route::get('/dashboard', [AdminUser::class, 'customerDashboard'])->name('customer.dashboard');
 
 
     // --- 3. FITUR CUSTOMER ---
     // A. Booking
     Route::get('/booking/new', [BookingController::class, 'create'])->name('booking.create');
     Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
-    Route::post('/join-member', [BookingController::class, 'joinMember'])->name('join.member');
 
-    // B. Point Shop (Customer Side)
+    // B. Pembayaran VIP Midtrans
+    Route::get('/vip-success', [AdminUser::class, 'paymentSuccess'])->name('vip.success');
+
+    // C. Point Shop (Customer Side)
     Route::get('/point-shop', [CustomerShop::class, 'index'])->name('point.shop');
     Route::post('/point-shop/{id}/redeem', [CustomerShop::class, 'redeem'])->name('point.redeem');
     Route::get('/my-vouchers', [CustomerShop::class, 'myVouchers'])->name('customer.vouchers');
@@ -74,8 +67,7 @@ Route::middleware(['auth'])->group(function () {
             // CRUD Services
             Route::resource('services', AdminService::class);
 
-            // CRUD Point Shop (Management)
-            // Perbaikan: Gunakan resource standar agar route store otomatis terdaftar sebagai POST admin.point-shop.store
+            // CRUD Point Shop
             Route::resource('point-shop', AdminShop::class);
 
             // Transaksi Laundry
@@ -84,7 +76,7 @@ Route::middleware(['auth'])->group(function () {
 
             // Manajemen User
             Route::get('/users', [AdminUser::class, 'index'])->name('users.index');
-            Route::post('/users/{id}/toggle-member', [AdminUser::class, 'toggleMember'])->name('users.toggle');
+            Route::post('/users', [AdminUser::class, 'store'])->name('users.store');
             Route::delete('/users/{id}', [AdminUser::class, 'destroy'])->name('users.destroy');
 
             // Laporan

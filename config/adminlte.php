@@ -313,7 +313,7 @@ return [
 
         [
             'text' => 'Dashboard',
-            'route'  => 'dashboard', // Mengarah ke Dashboard (Isinya History + Form Booking)
+            'route'  => 'customer.dashboard', // Mengarah ke Dashboard (Isinya History + Form Booking)
             'icon' => 'fas fa-fw fa-home',
         ],
         [

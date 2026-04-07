@@ -184,7 +184,7 @@
                         <div class="col-6">
                             <div class="form-group mb-3">
                                 <label class="text-uppercase small font-weight-bold text-muted">Satuan (Unit)</label>
-                                <input type="text" name="unit" class="form-control blueberry-input" placeholder="kg/pcs/m2" required>
+                                <input type="text" name="unit" class="form-control blueberry-input" placeholder="kg/pcs/pasang" required>
                             </div>
                         </div>
                     </div>

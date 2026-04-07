@@ -15,8 +15,10 @@ return new class extends Migration
         $table->id();
         $table->string('name');
         $table->string('email')->unique();
+        $table->string('phone')->nullable(); // Tambahkan field telepon
         $table->enum('role', ['admin', 'customer'])->default('customer');
-        $table->boolean('is_member')->default(false); // Status Membership
+        $table->boolean('is_member')->default(false);
+        $table->string('vip_status')->nullable(); // Tambahkan kolom ini (null, pending, active)
         $table->integer('points')->default(0);
         $table->string('password');
         $table->rememberToken();

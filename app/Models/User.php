@@ -18,13 +18,15 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-        'is_member',
-        'points',
-    ];
+    'name',
+    'email',
+    'password',
+    'phone',
+    'role',
+    'is_member',
+    'vip_status', // WAJIB ADA
+    'points',
+];
 
     /**
      * The attributes that should be hidden for serialization.

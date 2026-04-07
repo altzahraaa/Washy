@@ -33,7 +33,7 @@ class BookingController extends Controller
         'total_price' => 0,
     ]);
 
-    return redirect()->route('dashboard')->with('success', 'Booking berhasil!');
+    return redirect()->route('customer.dashboard')->with('success', 'Booking berhasil!');
 }
 
 public function joinMember()
@@ -50,6 +50,6 @@ public function joinMember()
         ]);
 
         // 3. Redirect back with a success message
-        return redirect()->route('dashboard')->with('success', 'Selamat! Status VIP anda telah aktif.');
+        return redirect()->route('customer.dashboard')->with('success', 'Selamat! Status VIP anda telah aktif.');
     }
 }
